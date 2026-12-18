@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import "./globals.css";
-import Navbar from "../../components/Navbar";
-import Footer from "../../components/Footer";
+import './globals.css'
 import { Kumbh_Sans, DM_Sans } from "next/font/google";
 import PageTransitionManager from "../../components/PageTransitionManager";
 import Loading from "../../components/Loading";
@@ -19,7 +17,7 @@ const bodyFont = DM_Sans ({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://AdelFaruque.me"),
-  title: "Adel Faruque — Art + Technology",
+  title: "...Hello?",
   description: "A showcase of full-stack development projects, design work, and technical experiments by Adel Faruque.",
   keywords: [
     "Adel Faruque",
@@ -103,7 +101,6 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={true}>
           <PageTransitionManager/>
           <div className={navFont.className}>
-          <Navbar/>
           </div>
           <div className={bodyFont.className}>
             <main className = "relative overflow-hidden load-in-transition">
@@ -113,7 +110,6 @@ export default function RootLayout({
               </div>
             </main>
           </div>
-          <Footer/>
         </ThemeProvider>
       </body>
     </html>
