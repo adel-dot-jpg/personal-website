@@ -1,9 +1,8 @@
 import React from 'react'
 import Image from "next/image"
+import Viewer from './viewer'
 
 const page = () => {
-	const resumePath = '../../../../';
-	const resumeName = ;
   	return (
 		<>
 			<div className='h-screen bg-[#3d3042]/85'>
@@ -26,7 +25,7 @@ const page = () => {
 			</div>	
 
 			<div className='h-screen w-[80vw] absolute top-0 left-1/2 transform -translate-x-1/2 bg-red-500'>
-				
+				<Viewer />
 			</div>
 		</>
   	)
