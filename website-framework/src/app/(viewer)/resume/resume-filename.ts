@@ -1,0 +1,1 @@
+export const resumeFilename = "/adel_resume_december_2026.pdf";

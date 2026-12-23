@@ -1,4 +1,4 @@
-import { NAV_LINKS } from "../../constants"
+import { NAV_LINKS } from "@/constants"
 import Image from "next/image"
 import ToggleMenu from "./ToggleMenu"
 import TransitionLink from "./TransitionLink"

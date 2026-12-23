@@ -1,20 +1,38 @@
 'use client'
 import React, { useState, useEffect } from 'react'
-import * as pdfjs from 'pdfjs-dist';
-import fs from 'fs';
+import { resumeFilename } from './resume-filename';
 
-const Viewer = async () => {
-	//pdfjs.GlobalWorkerOptions.workerSrc = "//mozilla.github.io/pdf.js/build/pdf.worker.js";
-	pdfjs.GlobalWorkerOptions.workerSrc = "//cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-	const [pdfDoc, setPdfDoc] = useState<pdfjs.PDFDocumentProxy | null>(null);
-	const [pgNum, setPgNum] = useState(1);
+const Viewer = () => {
+	const [pdfDoc, setPdfDoc] = useState<any>(null);
 	const [scale, setScale] = useState(1.0);
+
+	useEffect(() => {
+		const loadPDF = async () => {
+			try {
+				const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+
+				//pdfjs.GlobalWorkerOptions.workerSrc = "//mozilla.github.io/pdf.js/build/pdf.worker.js";
+				pdfjs.GlobalWorkerOptions.workerSrc = "https://unpkg.com/pdfjs-dist@5.6.205/legacy/build/pdf.worker.min.mjs";
+
+				const loadingTask = pdfjs.getDocument(resumeName);
+				const pdf = await loadingTask.promise;
+
+				setPdfDoc(pdf);
+
+			} catch (error) {
+				console.error('Failed to load resume PDF:', error);
+				alert('Error loading PDF file');
+			}
+		};
+
+		loadPDF();
+	}, []);
 
 	useEffect(() => {
 		if(pdfDoc) {
 			renderPage()
 		}
-	}, [pdfDoc, pgNum, scale]);
+	}, [pdfDoc, scale]);
 
 	const renderPage = async() => {
 		const page = await pdfDoc?.getPage(1);
@@ -22,10 +40,33 @@ const Viewer = async () => {
 		const context = canvas.getContext("2d");
 		if (!context) return;
 
-		const viewport = page?.getViewport({ scale });
+		const viewport = page?.getViewport({ scale: scale * 2 }); // resize the pdf image but not the canvas (you cannot have this bigger than the other one below)
 		if (!viewport) return;
-		canvas.height = viewport.height;
-		canvas.width = viewport.width;
+		canvas.height = Math.floor(viewport.height);
+		canvas.width = Math.floor(viewport.width);
+
+		const scaling = 0.8;
+		//canvas.style.width = `${Math.floor(viewport.width)}px`;
+		canvas.style.height = "5000px";
+
+		const container = document.getElementById("pdf-container");
+		if (!container) return;
+		const containerHeight = parseInt(getComputedStyle(container).height, 10);
+		const containerWidth = parseInt(getComputedStyle(container).width, 10);
+
+		const mX = (containerWidth - parseInt(getComputedStyle(canvas).width, 10))/2;
+		if (mX > 0) {
+			canvas.style.marginLeft = `${mX}px`;
+			canvas.style.marginRight = `${mX}px`;
+		}
+
+		const mY = (containerHeight - parseInt(getComputedStyle(canvas).height, 10))/2;
+		if (mY > 0) {
+			canvas.style.marginTop = `${mY}px`;
+			canvas.style.marginBottom = `${mY}px`;
+		}
+			
+
 
 		const renderContext = {
 			canvasContext: context,
@@ -36,35 +77,19 @@ const Viewer = async () => {
 		await page?.render(renderContext).promise
 	}
 
-	// check Public for the resume pdf
-	const whitespace_exp: RegExp = /\s+\g/;
-	const resume_exp: RegExp = /^adel_resume_.*\.pdf$/;
-	const files: string[] = await fs.readdirSync("../../../../public");
-	const resumeName = 
-			files.filter((filename) => 
-				filename.toLowerCase().replace(whitespace_exp, '')
-			).filter((cleanedfilename) =>
-				resume_exp.test(cleanedfilename)
-			)[0]
-
-	try {
-		const loadingTask = pdfjs.getDocument(resumeName);
-		const pdf = await loadingTask.promise;
-		setPgNum(1);
-		setPdfDoc(pdf);
-	} catch(error) {
-		console.error("failed to load resume pdf")
-		alert("error loading pdf file");
-	}
+	const resumeName = resumeFilename;
 
 	return (
 		<>
-			<div className='' id='pdf-controls'>
+			<div className='border-4 bg-black border-green-500 sticky top-0 z-10' id='pdf-controls'>
 				controls
 			</div>
+			<div className='border-4 bg-black border-pink-500 z-10' id='pdf-controls'>
+				test
+			</div>
 
-			<div className='' id='pdf-container'>
-				<canvas id='canvas'></canvas>
+			<div className='border-4 border-blue-500 bg-black overflow-x-auto w-full h-screen' id='pdf-container'>
+				<canvas id='canvas' className='border-4 border-yellow-500 bg-green-500'></canvas>
 			</div>
 		</>
 	)

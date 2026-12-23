@@ -23,7 +23,6 @@ export default function RootLayout({
       <PageTransitionManager/>
       <div className={bodyFont.className}>
         <main className = "relative overflow-hidden load-in-transition">
-          <div id='loading'><Loading/></div>
           <div id='children-wrapper'>
             {children}
           </div>

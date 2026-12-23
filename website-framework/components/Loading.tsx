@@ -8,6 +8,7 @@ const Loading = () => {
 			alt="loading..."
 			height={100}
 			width={100}
+			unoptimized
 		/>
 		<div className="text-2xl -mt-3">
 			Loading...

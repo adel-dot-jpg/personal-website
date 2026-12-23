@@ -5,7 +5,7 @@ import Viewer from './viewer'
 const page = () => {
   	return (
 		<>
-			<div className='h-screen bg-[#3d3042]/85'>
+			<div className='h-screen bg-[#3d3042]/50'>
 				<Image
 					src='/petals.svg'
 					alt='scattered cherry blossom petals'
@@ -24,7 +24,7 @@ const page = () => {
 
 			</div>	
 
-			<div className='h-screen w-[80vw] absolute top-0 left-1/2 transform -translate-x-1/2 bg-red-500'>
+			<div className='h-screen max-w-full w-[80vw] absolute top-0 left-1/2 -translate-x-1/2 bg-red-500'>
 				<Viewer />
 			</div>
 		</>

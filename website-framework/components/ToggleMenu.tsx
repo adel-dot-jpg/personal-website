@@ -1,5 +1,5 @@
 "use client"
-import { NAV_LINKS } from "../../constants"
+import { NAV_LINKS } from "@/constants"
 import { useState } from "react"
 import { useRef } from "react"
 import TransitionLink from "./TransitionLink"

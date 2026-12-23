@@ -1,7 +1,7 @@
 'use client'
 import React, { useEffect, useState } from 'react'
 import FakeTerminal from './FakeTerminal'
-import { PROJECTS } from '../../constants'
+import { PROJECTS } from '@/constants'
 
 const Projects = () => {
   const [shuffled, setShuffled] = useState<typeof PROJECTS>([])

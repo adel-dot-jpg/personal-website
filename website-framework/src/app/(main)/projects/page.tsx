@@ -1,5 +1,5 @@
 import React from 'react'
-import { PROJECTS } from '../../../../../constants'
+import { PROJECTS } from '../../../../constants'
 import ProjectSummaryCard from './ProjectSummaryCard'
 import Image from "next/image"
 

@@ -1,6 +1,6 @@
 import React from 'react'
 import ContactCard from './ContactCard'
-import { CONTACTS } from '../../constants'
+import { CONTACTS } from "@/constants"
 
 const Contact = () => {
   return (
