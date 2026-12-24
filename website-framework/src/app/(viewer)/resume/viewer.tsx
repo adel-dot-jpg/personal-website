@@ -37,19 +37,21 @@ const Viewer = () => {
 	const renderPage = async() => {
 		const page = await pdfDoc?.getPage(1);
 		const canvas = document.getElementById("canvas")! as HTMLCanvasElement;
+		const container = document.getElementById("pdf-container");
+		if (!container) return;
 		const context = canvas.getContext("2d");
 		if (!context) return;
 
-		const resolutionScale = 2; // lowest = 2
-		const viewport = page?.getViewport({ scale: scale * resolutionScale }); // resize the pdf image but not the canvas (you cannot have this bigger than the other one below)
-		if (!viewport) return;                                    // use this to change pdf image resolution
+		canvas.style.width = `${scale * parseInt(getComputedStyle(container).height, 10)}px`;
+
+		const resolutionScale = Math.floor(parseInt(getComputedStyle(canvas).width, 10) / 2000) + 3; // lowest = 3
+		const viewport = page?.getViewport({ scale: resolutionScale }); // resize the pdf image but not the canvas (you cannot have this bigger than the other one below)
+		if (!viewport) return;                                                  // use this to change pdf image resolution
 		canvas.height = Math.floor(viewport.height);
 		canvas.width = Math.floor(viewport.width);
 
-		canvas.style.width = `${Math.floor(viewport.width)-800}px`; // use this to change pdf image size
-                                                                    // do NOT use the same spec/variable to control both 
-		const container = document.getElementById("pdf-container");
-		if (!container) return;
+		//canvas.style.width = `${Math.floor(viewport.width)}px`; // use this to change pdf image size
+		// do NOT use the same spec/variable to control both 
 		const containerHeight = parseInt(getComputedStyle(container).height, 10);
 		const containerWidth = parseInt(getComputedStyle(container).width, 10);
 
@@ -57,6 +59,9 @@ const Viewer = () => {
 		if (mX > 0) {
 			canvas.style.marginLeft = `${mX}px`;
 			canvas.style.marginRight = `${mX}px`;
+		} else {
+			canvas.style.marginLeft = "0px";
+			canvas.style.marginRight = "0px";
 		}
 
 		const mY = (containerHeight - parseInt(getComputedStyle(canvas).height, 10))/2;
@@ -78,13 +83,22 @@ const Viewer = () => {
 
 	const resumeName = resumeFilename;
 
+	const zoomIn = () => {
+		setScale(prevScale => Math.min(prevScale + 0.1, 3))
+	};
+
+	const zoomOut = () => {
+		setScale(prevScale => Math.max(prevScale - 0.1, 0.3))
+	};
+
 	return (
 		<>
-			<div className='border-4 bg-black border-green-500 sticky top-0 z-10' id='pdf-controls'>
-				controls
-			</div>
-			<div className='border-4 bg-black border-pink-500 z-10' id='pdf-controls'>
-				test
+			<div className='border-4 bg-black border-green-500 z-10' id='pdf-controls'>
+				<div id="zoom-controls" className='flex flex-row justify-center items-center'>
+					<button onClick={zoomOut} className='border border-red-500 p-3'>Zoom Out</button>
+					<div className='border border-amber-300 inline-block w-16 text-center mx-3'>{Math.round(scale * 100)}%</div>
+					<button onClick={zoomIn} className='border border-red-500 p-3'>Zoom In</button>
+				</div>
 			</div>
 
 			<div className='border-4 border-blue-500 bg-black overflow-x-auto w-full h-screen' id='pdf-container'>
