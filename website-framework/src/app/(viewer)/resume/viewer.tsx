@@ -40,15 +40,14 @@ const Viewer = () => {
 		const context = canvas.getContext("2d");
 		if (!context) return;
 
-		const viewport = page?.getViewport({ scale: scale * 2 }); // resize the pdf image but not the canvas (you cannot have this bigger than the other one below)
-		if (!viewport) return;
+		const resolutionScale = 2; // lowest = 2
+		const viewport = page?.getViewport({ scale: scale * resolutionScale }); // resize the pdf image but not the canvas (you cannot have this bigger than the other one below)
+		if (!viewport) return;                                    // use this to change pdf image resolution
 		canvas.height = Math.floor(viewport.height);
 		canvas.width = Math.floor(viewport.width);
 
-		const scaling = 0.8;
-		//canvas.style.width = `${Math.floor(viewport.width)}px`;
-		canvas.style.height = "5000px";
-
+		canvas.style.width = `${Math.floor(viewport.width)-800}px`; // use this to change pdf image size
+                                                                    // do NOT use the same spec/variable to control both 
 		const container = document.getElementById("pdf-container");
 		if (!container) return;
 		const containerHeight = parseInt(getComputedStyle(container).height, 10);
