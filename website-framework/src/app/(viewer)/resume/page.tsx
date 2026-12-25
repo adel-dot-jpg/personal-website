@@ -24,7 +24,7 @@ const page = () => {
 
 			</div>	
 
-			<div className='h-screen w-full lg:w-[80vw] absolute top-0 left-1/2 -translate-x-1/2 bg-pink-400 border-4 border-pink-500'>
+			<div className='h-screen w-full lg:w-[80vw] absolute top-0 left-1/2 -translate-x-1/2 border-4 border-pink-500'>
 				<Viewer />
 			</div>
 		</>

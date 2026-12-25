@@ -35,6 +35,7 @@ const Viewer = () => {
 	}, [pdfDoc, scale]);
 
 	const renderPage = async() => {
+		console.log("here: ", scale);
 		const page = await pdfDoc?.getPage(1);
 		const canvas = document.getElementById("canvas")! as HTMLCanvasElement;
 		const container = document.getElementById("pdf-container");
@@ -84,24 +85,34 @@ const Viewer = () => {
 	const resumeName = resumeFilename;
 
 	const zoomIn = () => {
-		setScale(prevScale => Math.min(prevScale + 0.1, 3))
+		setScale(prevScale => Math.min(prevScale + 0.1, 3));
 	};
 
 	const zoomOut = () => {
-		setScale(prevScale => Math.max(prevScale - 0.1, 0.3))
+		setScale(prevScale => Math.max(prevScale - 0.1, 0.3));
+	};
+
+	const zoomReset = () => {
+		setScale(1);
 	};
 
 	return (
 		<>
-			<div className='border-4 bg-black border-green-500 z-10' id='pdf-controls'>
-				<div id="zoom-controls" className='flex flex-row justify-center items-center'>
+			<div className='border-4 bg-black border-green-500 z-10 flex flex-row justify-center items-center p-1.5' id='pdf-controls'>
+				<div>
+					<button className='border border-orange-400 w-16 p-3 mr-3 opacity-0'>Reset</button>
+				</div>
+				<div id="zoom-controls" className='border-4 border-purple-500 w-fit'>
 					<button onClick={zoomOut} className='border border-red-500 p-3'>Zoom Out</button>
 					<div className='border border-amber-300 inline-block w-16 text-center mx-3'>{Math.round(scale * 100)}%</div>
 					<button onClick={zoomIn} className='border border-red-500 p-3'>Zoom In</button>
 				</div>
+				<div>
+					<button onClick={zoomReset} className={`border border-orange-400 w-16 p-3 ml-3 transition-opacity ${scale == 1 ? 'opacity-0 disabled':'opacity-100'}`}>Reset</button>
+				</div>
 			</div>
 
-			<div className='border-4 border-blue-500 bg-black overflow-x-auto w-full h-screen' id='pdf-container'>
+			<div className='border-4 border-blue-500 bg-black/30 backdrop-blur-lg overflow-x-auto w-full h-screen' id='pdf-container'>
 				<canvas id='canvas' className='border-4 border-yellow-500 bg-green-500'></canvas>
 			</div>
 		</>
