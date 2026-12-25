@@ -8,6 +8,14 @@ const Viewer = () => {
 	const [scale, setScale] = useState(1.0);
 	const renderTaskRef = useRef<any>(null);
 
+	// helpers for zooming
+	const values = [0.002, 0.004, 0.006, 0.008, 0.009, 0.011, 0.012, 0.014, 0.016, 0.018]; // bezier ease-in baseline
+	const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+	const easeIn = (num: number) => {
+		const factor = num / 0.1;
+		return values.map(n => n * factor);
+	}
+
 	useEffect(() => {
 		const loadPDF = async () => {
 			try {
@@ -137,8 +145,6 @@ const Viewer = () => {
 	const resumeName = resumeFilename;
 
 	const zoomIn = async () => {
-		const values = [0.002, 0.004, 0.006, 0.008, 0.009, 0.011, 0.012, 0.014, 0.016, 0.018];
-		const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 		for(let i = 0; i < 10; i++) {
 			setScale(prevScale => Math.min(prevScale + values[i], 3));
 			await sleep(10);
@@ -146,15 +152,29 @@ const Viewer = () => {
 	};
 
 	const zoomOut = async () => {
-		const values = [0.002, 0.004, 0.006, 0.008, 0.009, 0.011, 0.012, 0.014, 0.016, 0.018];
-		const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 		for(let i = 9; i >= 0; i--) {
 			setScale(prevScale => Math.max(prevScale - values[i], 0.3));
 			await sleep(10);
 		}
 	};
 
-	const zoomReset = () => {
+	const zoomReset = async () => {
+		if (scale < 1) {
+			const rounded = Math.round((1 - scale) * 100) / 100;
+			const values = easeIn(rounded);
+			for(let i = 0; i < 10; i++) {
+				setScale(prevScale => prevScale + values[i]);
+				await sleep(10);
+			}
+		} else {
+			const rounded = Math.round((scale - 1) * 100) / 100;
+			const values = easeIn(rounded);
+			//console.log("put in: ", rounded, " got out: ", values)
+			for(let i = 9; i >= 0; i--) {
+				setScale(prevScale => prevScale - values[i]);
+				await sleep(10);
+			}
+		}
 		setScale(1);
 	};
 
