@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
 import './globals.css'
-import { Kumbh_Sans, DM_Sans } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import PageTransitionManager from "../../components/PageTransitionManager";
 import Loading from "../../components/Loading";
 import { ThemeProvider } from 'next-themes';
-
-const navFont = Kumbh_Sans ({
-  subsets: ["latin"],
-  weight: "200",
-})
 
 const bodyFont = DM_Sans ({
   subsets: ["latin"],
@@ -100,8 +95,6 @@ export default function RootLayout({
       <body>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={true}>
           <PageTransitionManager/>
-          <div className={navFont.className}>
-          </div>
           <div className={bodyFont.className}>
             <main className = "relative overflow-hidden load-in-transition">
               <div id='loading'><Loading/></div>

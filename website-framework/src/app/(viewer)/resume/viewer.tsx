@@ -167,7 +167,7 @@ const Viewer = () => {
 		<>
 			<div className='border-0 bg-linear-to-t from-black/50 to-black/20 border-green-500 z-10 flex flex-col lg:flex-row justify-center items-center py-2 lg:p-1.5' id='pdf-controls'>
 				<div>
-					<button className='border-0 border-orange-400 hidden lg:block lg:w-22 lg:p-3 lg:mr-3 opacity-50'>Reset</button> {/* spacer not actually a real element */}
+					<button className='border-0 border-orange-400 hidden lg:block lg:w-22 lg:p-3 lg:mr-3 opacity-0'>Reset</button> {/* spacer not actually a real element */}
 				</div>
 				<div id="zoom-controls" className='border-0 border-purple-500 mx-2 lg:mx-0 lg:min-w-0'>
 					<button onClick={zoomOut} className='border-0 border-red-500 p-1 lg:p-3 hover:brightness-125 hover:bg-white/10 cursor-pointer'>Zoom Out</button>

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import '../../globals.css'
 import { DM_Sans } from "next/font/google";
 import PageTransitionManager from "../../../../components/PageTransitionManager";
-import Loading from "../../../../components/Loading";
 
 const bodyFont = DM_Sans ({
   subsets: ["latin"],
