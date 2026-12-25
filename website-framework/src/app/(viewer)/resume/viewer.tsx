@@ -69,6 +69,9 @@ const Viewer = () => {
 		if (mY > 0) {
 			canvas.style.marginTop = `${mY}px`;
 			canvas.style.marginBottom = `${mY}px`;
+		} else {
+			canvas.style.marginTop = "0px";
+			canvas.style.marginBottom = "0px";
 		}
 			
 
@@ -98,22 +101,21 @@ const Viewer = () => {
 
 	return (
 		<>
-			<div className='border-4 bg-black border-green-500 z-10 flex flex-row justify-center items-center p-1.5' id='pdf-controls'>
+			<div className='border-0 bg-linear-to-t from-black/30 to-black/10 border-green-500 z-10 flex flex-row justify-center items-center p-1.5' id='pdf-controls'>
 				<div>
-					<button className='border border-orange-400 w-16 p-3 mr-3 opacity-0'>Reset</button>
+					<button className='border-0 border-orange-400 w-22 p-3 mr-3 opacity-0'>Reset</button>
 				</div>
-				<div id="zoom-controls" className='border-4 border-purple-500 w-fit'>
-					<button onClick={zoomOut} className='border border-red-500 p-3'>Zoom Out</button>
-					<div className='border border-amber-300 inline-block w-16 text-center mx-3'>{Math.round(scale * 100)}%</div>
-					<button onClick={zoomIn} className='border border-red-500 p-3'>Zoom In</button>
+				<div id="zoom-controls" className='border-0 border-purple-500 w-fit'>
+					<button onClick={zoomOut} className='border-0 border-red-500 p-3 hover:brightness-125 hover:bg-white/10 cursor-pointer'>Zoom Out</button>
+					<div className='border-0 border-amber-300 inline-block w-16 text-center mx-3 bg-purple-300/10 text-[#b9b1c4]'>{Math.round(scale * 100)}%</div>
+					<button onClick={zoomIn} className='border-0 border-red-500 p-3 hover:brightness-125 hover:bg-white/10 cursor-pointer'>Zoom In</button>
 				</div>
 				<div>
-					<button onClick={zoomReset} className={`border border-orange-400 w-16 p-3 ml-3 transition-opacity ${scale == 1 ? 'opacity-0 disabled':'opacity-100'}`}>Reset</button>
+					<button onClick={zoomReset} className={`border-0 border-orange-400 w-22 p-3 ml-3 transition-opacity text-sm hover:brightness-125 hover:bg-white/20 ${scale == 1 ? 'opacity-0 disabled cursor-default':'opacity-80 cursor-pointer'}`}>↺ Reset</button>
 				</div>
 			</div>
-
-			<div className='border-4 border-blue-500 bg-black/30 backdrop-blur-lg overflow-x-auto w-full h-screen' id='pdf-container'>
-				<canvas id='canvas' className='border-4 border-yellow-500 bg-green-500'></canvas>
+			<div className='border-0 border-blue-500 backdrop-blur-2xl overflow-x-auto w-full h-screen' id='pdf-container'>
+				<canvas id='canvas' className='border-0 border-yellow-500 bg-green-500'></canvas>
 			</div>
 		</>
 	)
