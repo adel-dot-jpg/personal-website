@@ -101,7 +101,7 @@ const Viewer = () => {
 
 	return (
 		<>
-			<div className='border-0 bg-linear-to-t from-black/30 to-black/10 border-green-500 z-10 flex flex-row justify-center items-center p-1.5' id='pdf-controls'>
+			<div className='border-0 bg-linear-to-t from-black/50 to-black/20 border-green-500 z-10 flex flex-row justify-center items-center p-1.5' id='pdf-controls'>
 				<div>
 					<button className='border-0 border-orange-400 w-22 p-3 mr-3 opacity-0'>Reset</button>
 				</div>
@@ -114,7 +114,7 @@ const Viewer = () => {
 					<button onClick={zoomReset} className={`border-0 border-orange-400 w-22 p-3 ml-3 transition-opacity text-sm hover:brightness-125 hover:bg-white/20 ${scale == 1 ? 'opacity-0 disabled cursor-default':'opacity-80 cursor-pointer'}`}>↺ Reset</button>
 				</div>
 			</div>
-			<div className='border-0 border-blue-500 backdrop-blur-2xl overflow-x-auto w-full h-screen' id='pdf-container'>
+			<div className='border-0 border-blue-500 bg-black/30 backdrop-blur-2xl overflow-x-auto w-full h-screen' id='pdf-container'>
 				<canvas id='canvas' className='border-0 border-yellow-500 bg-green-500'></canvas>
 			</div>
 		</>
