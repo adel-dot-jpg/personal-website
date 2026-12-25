@@ -115,7 +115,7 @@ h2 {
 @keyframes slide-in {
   0% {
     opacity: 0;
-    transform: translateY(-2rem);  /* NEW PAGE */
+    transform: translateY(-5rem);  /* NEW PAGE */
     filter: blur(8px);
   }
 
@@ -135,7 +135,7 @@ h2 {
   
   100% {
     opacity: 0;
-    transform: translateY(-2rem);
+    transform: translateY(-5rem);
     filter: blur(8px);
   }
 }

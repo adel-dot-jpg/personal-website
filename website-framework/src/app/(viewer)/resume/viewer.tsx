@@ -67,42 +67,28 @@ const Viewer = () => {
 
 			const canvas = document.getElementById("canvas") as HTMLCanvasElement;
 			const container = document.getElementById("pdf-container");
-
 			if (!container) return;
 
 			const context = canvas.getContext("2d");
 			if (!context) return;
 
-			canvas.style.width = `${
-				scale * parseInt(getComputedStyle(container).height, 10)
-			}px`;
+			canvas.style.width = `${scale * parseInt(getComputedStyle(container).height, 10)}px`;
 
-			const resolutionScale =
-				Math.floor(
-					parseInt(getComputedStyle(canvas).width, 10) / 2000
-				) + 3;
+			const resolutionScale = Math.floor(parseInt(getComputedStyle(canvas).width, 10) / 2000) + 3;
 
-			const viewport = page.getViewport({
-				scale: resolutionScale
-			});
+			const viewport = page.getViewport({ scale: resolutionScale });
 
 			canvas.height = Math.floor(viewport.height);
 			canvas.width = Math.floor(viewport.width);
 
-			const containerHeight =
-				parseInt(getComputedStyle(container).height, 10);
-
-			const containerWidth =
-				parseInt(getComputedStyle(container).width, 10);
-
-			const mX =
-				(containerWidth - parseInt(getComputedStyle(canvas).width, 10)) / 2;
+			const containerHeight = parseInt(getComputedStyle(container).height, 10);
+			const containerWidth = parseInt(getComputedStyle(container).width, 10);
+			const mX = (containerWidth - parseInt(getComputedStyle(canvas).width, 10)) / 2;
 
 			canvas.style.marginLeft = mX > 0 ? `${mX}px` : "0px";
 			canvas.style.marginRight = mX > 0 ? `${mX}px` : "0px";
 
-			const mY =
-				(containerHeight - parseInt(getComputedStyle(canvas).height, 10)) / 2;
+			const mY = (containerHeight - parseInt(getComputedStyle(canvas).height, 10)) / 2;
 
 			canvas.style.marginTop = mY > 0 ? `${mY}px` : "0px";
 			canvas.style.marginBottom = mY > 0 ? `${mY}px` : "0px";
@@ -193,8 +179,8 @@ const Viewer = () => {
 					<button onClick={zoomReset} className={`border-0 border-orange-400 w-22 p-3 ml-3 transition-opacity text-sm hover:brightness-125 hover:bg-white/20 select-none ${scale == 1 ? 'opacity-0 disabled cursor-default':'opacity-80 cursor-pointer'}`}>↺ Reset</button>
 				</div>
 			</div>
-			<div className='border-0 border-blue-500 bg-black/30 backdrop-blur-2xl overflow-x-auto w-full h-screen' id='pdf-container'>
-				<canvas id='canvas' className='border-0 border-yellow-500 bg-green-500'></canvas>
+			<div className='border-0 border-blue-500 bg-black/30 backdrop-blur-lg overflow-x-auto w-full h-screen' id='pdf-container'>
+				<canvas id='canvas' className='border-0 border-yellow-500'></canvas>
 			</div>
 		</>
 	)

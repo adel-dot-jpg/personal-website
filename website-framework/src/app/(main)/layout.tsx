@@ -35,7 +35,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-      <body>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={true}>
           <PageTransitionManager/>
           <div className={navFont.className}>
@@ -50,6 +49,5 @@ export default function RootLayout({
           </div>
           <Footer/>
         </ThemeProvider>
-      </body>
   );
 }
