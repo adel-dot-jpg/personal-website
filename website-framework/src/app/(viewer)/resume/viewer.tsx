@@ -1,10 +1,12 @@
 'use client'
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { resumeFilename } from './resume-filename';
+import { time } from 'console';
 
 const Viewer = () => {
 	const [pdfDoc, setPdfDoc] = useState<any>(null);
 	const [scale, setScale] = useState(1.0);
+	const renderTaskRef = useRef<any>(null);
 
 	useEffect(() => {
 		const loadPDF = async () => {
@@ -28,71 +30,128 @@ const Viewer = () => {
 		loadPDF();
 	}, []);
 
+	
 	useEffect(() => {
-		if(pdfDoc) {
-			renderPage()
-		}
-	}, [pdfDoc, scale]);
+		if (!pdfDoc) return;
 
-	const renderPage = async() => {
-		console.log("here: ", scale);
-		const page = await pdfDoc?.getPage(1);
-		const canvas = document.getElementById("canvas")! as HTMLCanvasElement;
-		const container = document.getElementById("pdf-container");
-		if (!container) return;
-		const context = canvas.getContext("2d");
-		if (!context) return;
+		let cancelled = false;
 
-		canvas.style.width = `${scale * parseInt(getComputedStyle(container).height, 10)}px`;
+		const renderPage = async () => {
+			const previousTask = renderTaskRef.current;
 
-		const resolutionScale = Math.floor(parseInt(getComputedStyle(canvas).width, 10) / 2000) + 3; // lowest = 3
-		const viewport = page?.getViewport({ scale: resolutionScale }); // resize the pdf image but not the canvas (you cannot have this bigger than the other one below)
-		if (!viewport) return;                                                  // use this to change pdf image resolution
-		canvas.height = Math.floor(viewport.height);
-		canvas.width = Math.floor(viewport.width);
+			if (previousTask) {
+				previousTask.cancel();
 
-		//canvas.style.width = `${Math.floor(viewport.width)}px`; // use this to change pdf image size
-		// do NOT use the same spec/variable to control both 
-		const containerHeight = parseInt(getComputedStyle(container).height, 10);
-		const containerWidth = parseInt(getComputedStyle(container).width, 10);
+				try {
+					await previousTask.promise;
+				} catch (error: any) {
+					if (error.name !== 'RenderingCancelledException') {
+						console.error(error);
+					}
+				}
+			}
 
-		const mX = (containerWidth - parseInt(getComputedStyle(canvas).width, 10))/2;
-		if (mX > 0) {
-			canvas.style.marginLeft = `${mX}px`;
-			canvas.style.marginRight = `${mX}px`;
-		} else {
-			canvas.style.marginLeft = "0px";
-			canvas.style.marginRight = "0px";
-		}
+			if (cancelled) return;
 
-		const mY = (containerHeight - parseInt(getComputedStyle(canvas).height, 10))/2;
-		if (mY > 0) {
-			canvas.style.marginTop = `${mY}px`;
-			canvas.style.marginBottom = `${mY}px`;
-		} else {
-			canvas.style.marginTop = "0px";
-			canvas.style.marginBottom = "0px";
-		}
-			
+			const page = await pdfDoc.getPage(1);
 
+			if (cancelled) return;
 
-		const renderContext = {
-			canvasContext: context,
-			viewport: viewport,
-			canvas: canvas,
+			const canvas = document.getElementById("canvas") as HTMLCanvasElement;
+			const container = document.getElementById("pdf-container");
+
+			if (!container) return;
+
+			const context = canvas.getContext("2d");
+			if (!context) return;
+
+			canvas.style.width = `${
+				scale * parseInt(getComputedStyle(container).height, 10)
+			}px`;
+
+			const resolutionScale =
+				Math.floor(
+					parseInt(getComputedStyle(canvas).width, 10) / 2000
+				) + 3;
+
+			const viewport = page.getViewport({
+				scale: resolutionScale
+			});
+
+			canvas.height = Math.floor(viewport.height);
+			canvas.width = Math.floor(viewport.width);
+
+			const containerHeight =
+				parseInt(getComputedStyle(container).height, 10);
+
+			const containerWidth =
+				parseInt(getComputedStyle(container).width, 10);
+
+			const mX =
+				(containerWidth - parseInt(getComputedStyle(canvas).width, 10)) / 2;
+
+			canvas.style.marginLeft = mX > 0 ? `${mX}px` : "0px";
+			canvas.style.marginRight = mX > 0 ? `${mX}px` : "0px";
+
+			const mY =
+				(containerHeight - parseInt(getComputedStyle(canvas).height, 10)) / 2;
+
+			canvas.style.marginTop = mY > 0 ? `${mY}px` : "0px";
+			canvas.style.marginBottom = mY > 0 ? `${mY}px` : "0px";
+
+			if (cancelled) return;
+
+			const task = page.render({
+				canvasContext: context,
+				viewport,
+				canvas
+			});
+
+			renderTaskRef.current = task;
+
+			try {
+				await task.promise;
+			} catch (error: any) {
+				if (
+					error.name !== 'RenderingCancelledException' &&
+					!cancelled
+				) {
+					console.error(error);
+				}
+			} finally {
+				if (renderTaskRef.current === task) {
+					renderTaskRef.current = null;
+				}
+			}
 		};
 
-		await page?.render(renderContext).promise
-	}
+		renderPage();
+
+		return () => {
+			cancelled = true;
+			renderTaskRef.current?.cancel();
+		};
+
+	}, [pdfDoc, scale]);
 
 	const resumeName = resumeFilename;
 
-	const zoomIn = () => {
-		setScale(prevScale => Math.min(prevScale + 0.1, 3));
+	const zoomIn = async () => {
+		const values = [0.002, 0.004, 0.006, 0.008, 0.009, 0.011, 0.012, 0.014, 0.016, 0.018];
+		const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+		for(let i = 0; i < 10; i++) {
+			setScale(prevScale => Math.min(prevScale + values[i], 3));
+			await sleep(10);
+		}
 	};
 
-	const zoomOut = () => {
-		setScale(prevScale => Math.max(prevScale - 0.1, 0.3));
+	const zoomOut = async () => {
+		const values = [0.002, 0.004, 0.006, 0.008, 0.009, 0.011, 0.012, 0.014, 0.016, 0.018];
+		const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+		for(let i = 9; i >= 0; i--) {
+			setScale(prevScale => Math.max(prevScale - values[i], 0.3));
+			await sleep(10);
+		}
 	};
 
 	const zoomReset = () => {
@@ -111,7 +170,7 @@ const Viewer = () => {
 					<button onClick={zoomIn} className='border-0 border-red-500 p-3 hover:brightness-125 hover:bg-white/10 cursor-pointer'>Zoom In</button>
 				</div>
 				<div>
-					<button onClick={zoomReset} className={`border-0 border-orange-400 w-22 p-3 ml-3 transition-opacity text-sm hover:brightness-125 hover:bg-white/20 ${scale == 1 ? 'opacity-0 disabled cursor-default':'opacity-80 cursor-pointer'}`}>↺ Reset</button>
+					<button onClick={zoomReset} className={`border-0 border-orange-400 w-22 p-3 ml-3 transition-opacity text-sm hover:brightness-125 hover:bg-white/20 select-none ${scale == 1 ? 'opacity-0 disabled cursor-default':'opacity-80 cursor-pointer'}`}>↺ Reset</button>
 				</div>
 			</div>
 			<div className='border-0 border-blue-500 bg-black/30 backdrop-blur-2xl overflow-x-auto w-full h-screen' id='pdf-container'>
