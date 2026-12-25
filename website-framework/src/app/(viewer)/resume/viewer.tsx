@@ -165,21 +165,21 @@ const Viewer = () => {
 
 	return (
 		<>
-			<div className='border-0 bg-linear-to-t from-black/50 to-black/20 border-green-500 z-10 flex flex-col lg:flex-row justify-center items-center py-2 lg:p-1.5' id='pdf-controls'>
+			<div className='bg-linear-to-t from-black/50 to-black/20 z-10 flex flex-col lg:flex-row justify-center items-center py-2 lg:p-1.5' id='pdf-controls'>
 				<div>
-					<button className='border-0 border-orange-400 hidden lg:block lg:w-22 lg:p-3 lg:mr-3 opacity-0'>Reset</button> {/* spacer not actually a real element */}
+					<button className='hidden lg:block lg:w-22 lg:p-3 lg:mr-3 opacity-0'>Reset</button> {/* spacer not actually a real element */}
 				</div>
-				<div id="zoom-controls" className='border-0 border-purple-500 mx-2 lg:mx-0 lg:min-w-0'>
-					<button onClick={zoomOut} className='border-0 border-red-500 p-1 lg:p-3 hover:brightness-125 hover:bg-white/10 cursor-pointer'>Zoom Out</button>
-					<div className='border-0 border-amber-300 inline-block w-16 text-center mx-2 lg:mx-3 bg-purple-300/10 text-[#b9b1c4]'>{Math.round(scale * 100)}%</div>
-					<button onClick={zoomIn} className='border-0 border-red-500 p-1 lg:p-3 hover:brightness-125 hover:bg-white/10 cursor-pointer'>Zoom In</button>
+				<div id="zoom-controls" className='mx-2 lg:mx-0 lg:min-w-0'>
+					<button onClick={zoomOut} className='p-1 lg:p-3 hover:brightness-125 hover:bg-white/10 cursor-pointer'>Zoom Out</button>
+					<div className='inline-block w-16 text-center mx-2 lg:mx-3 bg-purple-300/10 text-[#b9b1c4]'>{Math.round(scale * 100)}%</div>
+					<button onClick={zoomIn} className='p-1 lg:p-3 hover:brightness-125 hover:bg-white/10 cursor-pointer'>Zoom In</button>
 				</div>
 				<div>
-					<button onClick={zoomReset} className={`border-0 border-orange-400 lg:w-22 mt-2 px-2 lg:mt-0 lg:p-3 lg:ml-3 transition-opacity text-sm hover:brightness-125 hover:bg-white/20 select-none ${scale == 1 ? 'opacity-0 disabled cursor-default':'opacity-80 cursor-pointer'}`}>↺ Reset</button>
+					<button onClick={zoomReset} className={`lg:w-22 mt-2 px-2 lg:mt-0 lg:p-3 lg:ml-3 transition-opacity text-sm hover:brightness-125 hover:bg-white/20 select-none ${scale == 1 ? 'opacity-0 disabled cursor-default':'opacity-80 cursor-pointer'}`}>↺ Reset</button>
 				</div>
 			</div>
-			<div className='border-0 border-blue-500 bg-black/30 overflow-x-auto w-full h-screen' id='pdf-container'>
-				<canvas id='canvas' className='border-0 border-yellow-500'></canvas>
+			<div className='bg-black/30 overflow-x-auto w-full h-screen' id='pdf-container'>
+				<canvas id='canvas' className=''></canvas>
 			</div>
 		</>
 	)
