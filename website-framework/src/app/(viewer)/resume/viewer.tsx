@@ -1,11 +1,14 @@
 'use client'
 import React, { useState, useEffect, useRef } from 'react'
 import { resumeFilename } from './resume-filename';
+import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
+
+type RenderTask = ReturnType<PDFPageProxy['render']>;
 
 const Viewer = () => {
-	const [pdfDoc, setPdfDoc] = useState<any>(null);
 	const [scale, setScale] = useState(1.0);
-	const renderTaskRef = useRef<any>(null);
+	const [pdfDoc, setPdfDoc] = useState<PDFDocumentProxy | null>(null);
+	const renderTaskRef = useRef<RenderTask | null>(null);
 
 	// helpers for zooming
 	const values = [0.002, 0.004, 0.006, 0.008, 0.009, 0.011, 0.012, 0.014, 0.016, 0.018]; // bezier ease-in baseline
@@ -51,8 +54,8 @@ const Viewer = () => {
 
 				try {
 					await previousTask.promise;
-				} catch (error: any) {
-					if (error.name !== 'RenderingCancelledException') {
+				} catch (error) {
+					if (!(error instanceof Error) || error.name !== 'RenderingCancelledException') {
 						console.error(error);
 					}
 				}
@@ -104,9 +107,9 @@ const Viewer = () => {
 
 			try {
 				await task.promise;
-			} catch (error: any) {
+			} catch (error) {
 				if (
-					error.name !== 'RenderingCancelledException' &&
+					!(error instanceof Error && error.name === 'RenderingCancelledException') &&
 					!cancelled
 				) {
 					console.error(error);

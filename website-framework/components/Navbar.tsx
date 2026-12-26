@@ -2,7 +2,6 @@ import { NAV_LINKS } from "@/constants"
 import Image from "next/image"
 import ToggleMenu from "./ToggleMenu"
 import TransitionLink from "./TransitionLink"
-import Link from 'next/link'
 import ThemeToggle from "./ThemeToggle"
 
 const Navbar = () => {
